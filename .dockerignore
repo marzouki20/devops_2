@@ -1,9 +1,0 @@
-.git
-.gitignore
-.agents
-.aws
-.codex
-target
-frontend/node_modules
-frontend/dist
-frontend/.angular

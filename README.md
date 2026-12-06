@@ -76,7 +76,7 @@ Mot de passe    : vide par défaut
 ```
 
 Ces valeurs sont définies dans
-`src/main/resources/application.properties`. Adaptez-les à votre
+`backend/src/main/resources/application.properties`. Adaptez-les à votre
 environnement, en particulier le nom d'utilisateur et le mot de passe.
 
 ## Lancer l'application
@@ -84,14 +84,14 @@ environnement, en particulier le nom d'utilisateur et le mot de passe.
 Depuis la racine du projet sous Windows :
 
 ```powershell
-.\mvnw.cmd spring-boot:run
+.\backend\mvnw.cmd -f backend\pom.xml spring-boot:run
 ```
 
 Ou compilez puis lancez le fichier JAR :
 
 ```powershell
-.\mvnw.cmd clean package
-java -jar target\autoloc-0.0.1-SNAPSHOT.jar
+.\backend\mvnw.cmd -f backend\pom.xml clean package
+java -jar backend\target\autoloc-0.0.1-SNAPSHOT.jar
 ```
 
 Le serveur démarre sur le port `8086` :
@@ -145,7 +145,7 @@ Base de données MySQL
 ### 1. Couche entités/domain
 
 Les classes du dossier
-`src/main/java/tn/esprit/autoloc/domain` représentent les objets de
+`backend/src/main/java/tn/esprit/autoloc/domain` représentent les objets de
 l'application et les tables de la base de données. `@Entity` indique à JPA
 qu'une classe doit être persistée et `@Table` définit le nom de la table.
 
@@ -847,7 +847,7 @@ d'insertion d'un véhicule.
 Lancer les tests :
 
 ```powershell
-.\mvnw.cmd test
+.\backend\mvnw.cmd -f backend\pom.xml test
 ```
 
 Le test actuel vérifie que le contexte Spring se charge correctement. Il faut

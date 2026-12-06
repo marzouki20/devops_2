@@ -13,7 +13,7 @@ services:
       retries: 20
 
   backend:
-    build: .
+    build: ./backend
     image: spring-backend:v1
     ports:
       - "8081:8086"
