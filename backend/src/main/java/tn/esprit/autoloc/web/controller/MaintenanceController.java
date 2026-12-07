@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.Service.IMaintenanceService;
 import tn.esprit.autoloc.domain.Maintenance;
+import tn.esprit.autoloc.Service.IVehiculeService;
+import tn.esprit.autoloc.web.dto.MaintenanceDto;
 
 import java.util.List;
 
@@ -20,29 +22,41 @@ import java.util.List;
 public class MaintenanceController {
 
     private final IMaintenanceService maintenanceService;
+    private final IVehiculeService vehiculeService;
 
-    public MaintenanceController(IMaintenanceService maintenanceService) {
+    public MaintenanceController(IMaintenanceService maintenanceService, IVehiculeService vehiculeService) {
         this.maintenanceService = maintenanceService;
+        this.vehiculeService = vehiculeService;
     }
 
     @PostMapping("/add")
-    public Maintenance add(@RequestBody Maintenance maintenance) {
-        return maintenanceService.add(maintenance);
+    public MaintenanceDto add(@RequestBody MaintenanceDto maintenance) {
+        return MaintenanceDto.from(maintenanceService.add(toEntity(maintenance)));
     }
 
     @GetMapping
-    public List<Maintenance> getAll() {
-        return maintenanceService.getAll();
+    public List<MaintenanceDto> getAll() {
+        return maintenanceService.getAll().stream().map(MaintenanceDto::from).toList();
     }
 
     @GetMapping("/{id}")
-    public Maintenance getById(@PathVariable Long id) {
-        return maintenanceService.getById(id);
+    public MaintenanceDto getById(@PathVariable Long id) {
+        return MaintenanceDto.from(maintenanceService.getById(id));
     }
 
     @PutMapping("/{id}")
-    public Maintenance update(@PathVariable Long id, @RequestBody Maintenance maintenance) {
-        return maintenanceService.update(id, maintenance);
+    public MaintenanceDto update(@PathVariable Long id, @RequestBody MaintenanceDto maintenance) {
+        return MaintenanceDto.from(maintenanceService.update(id, toEntity(maintenance)));
+    }
+
+    private Maintenance toEntity(MaintenanceDto dto) {
+        Maintenance entity = new Maintenance();
+        entity.setIdMaintenance(dto.idMaintenance());
+        entity.setDateDebut(dto.dateDebut());
+        entity.setDateFin(dto.dateFin());
+        entity.setDescription(dto.description());
+        entity.setVehicule(vehiculeService.getById(dto.vehiculeId()));
+        return entity;
     }
 
     @DeleteMapping("/{id}")

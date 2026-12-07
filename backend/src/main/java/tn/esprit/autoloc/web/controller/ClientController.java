@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.Service.IClientService;
-import tn.esprit.autoloc.domain.Client;
+import tn.esprit.autoloc.web.dto.ClientDto;
 
 import java.util.List;
 
@@ -26,23 +26,23 @@ public class ClientController {
     }
 
     @PostMapping("/add")
-    public Client add(@RequestBody Client client) {
-        return clientService.add(client);
+    public ClientDto add(@RequestBody ClientDto client) {
+        return ClientDto.from(clientService.add(client.toEntity()));
     }
 
     @GetMapping
-    public List<Client> getAll() {
-        return clientService.getAll();
+    public List<ClientDto> getAll() {
+        return clientService.getAll().stream().map(ClientDto::from).toList();
     }
 
     @GetMapping("/{id}")
-    public Client getById(@PathVariable Long id) {
-        return clientService.getById(id);
+    public ClientDto getById(@PathVariable Long id) {
+        return ClientDto.from(clientService.getById(id));
     }
 
     @PutMapping("/{id}")
-    public Client update(@PathVariable Long id, @RequestBody Client client) {
-        return clientService.update(id, client);
+    public ClientDto update(@PathVariable Long id, @RequestBody ClientDto client) {
+        return ClientDto.from(clientService.update(id, client.toEntity()));
     }
 
     @DeleteMapping("/{id}")

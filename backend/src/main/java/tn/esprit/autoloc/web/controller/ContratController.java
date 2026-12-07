@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.Service.IContratService;
 import tn.esprit.autoloc.domain.Contrat;
+import tn.esprit.autoloc.Service.IReservationService;
+import tn.esprit.autoloc.web.dto.ContratDto;
 
 import java.util.List;
 
@@ -20,29 +22,41 @@ import java.util.List;
 public class ContratController {
 
     private final IContratService contratService;
+    private final IReservationService reservationService;
 
-    public ContratController(IContratService contratService) {
+    public ContratController(IContratService contratService, IReservationService reservationService) {
         this.contratService = contratService;
+        this.reservationService = reservationService;
     }
 
     @PostMapping("/add")
-    public Contrat add(@RequestBody Contrat contrat) {
-        return contratService.add(contrat);
+    public ContratDto add(@RequestBody ContratDto contrat) {
+        return ContratDto.from(contratService.add(toEntity(contrat)));
     }
 
     @GetMapping
-    public List<Contrat> getAll() {
-        return contratService.getAll();
+    public List<ContratDto> getAll() {
+        return contratService.getAll().stream().map(ContratDto::from).toList();
     }
 
     @GetMapping("/{id}")
-    public Contrat getById(@PathVariable Long id) {
-        return contratService.getById(id);
+    public ContratDto getById(@PathVariable Long id) {
+        return ContratDto.from(contratService.getById(id));
     }
 
     @PutMapping("/{id}")
-    public Contrat update(@PathVariable Long id, @RequestBody Contrat contrat) {
-        return contratService.update(id, contrat);
+    public ContratDto update(@PathVariable Long id, @RequestBody ContratDto contrat) {
+        return ContratDto.from(contratService.update(id, toEntity(contrat)));
+    }
+
+    private Contrat toEntity(ContratDto dto) {
+        Contrat entity = new Contrat();
+        entity.setIdContrat(dto.idContrat());
+        entity.setDateSignature(dto.dateSignature());
+        entity.setMontantTotal(dto.montantTotal());
+        entity.setValide(dto.valide());
+        entity.setReservation(reservationService.getById(dto.reservationId()));
+        return entity;
     }
 
     @DeleteMapping("/{id}")

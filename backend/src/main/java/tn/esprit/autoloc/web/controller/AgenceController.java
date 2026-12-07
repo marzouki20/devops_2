@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.Service.IAgenceService;
-import tn.esprit.autoloc.domain.agence;
+import tn.esprit.autoloc.web.dto.AgenceDto;
 
 import java.util.List;
 
@@ -26,23 +26,23 @@ public class AgenceController {
     }
 
     @PostMapping("/add")
-    public agence add(@RequestBody agence agence) {
-        return agenceService.add(agence);
+    public AgenceDto add(@RequestBody AgenceDto agence) {
+        return AgenceDto.from(agenceService.add(agence.toEntity()));
     }
 
     @GetMapping
-    public List<agence> getAll() {
-        return agenceService.getAll();
+    public List<AgenceDto> getAll() {
+        return agenceService.getAll().stream().map(AgenceDto::from).toList();
     }
 
     @GetMapping("/{id}")
-    public agence getById(@PathVariable Long id) {
-        return agenceService.getById(id);
+    public AgenceDto getById(@PathVariable Long id) {
+        return AgenceDto.from(agenceService.getById(id));
     }
 
     @PutMapping("/{id}")
-    public agence update(@PathVariable Long id, @RequestBody agence agence) {
-        return agenceService.update(id, agence);
+    public AgenceDto update(@PathVariable Long id, @RequestBody AgenceDto agence) {
+        return AgenceDto.from(agenceService.update(id, agence.toEntity()));
     }
 
     @DeleteMapping("/{id}")
