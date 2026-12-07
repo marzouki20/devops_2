@@ -15,9 +15,9 @@ It supports listing, searching, creating, editing, and deleting records.
 
 3. Open <http://localhost:8082> for the Dockerized frontend, or <http://localhost:4200> when running the Angular dev server.
 
-The frontend calls `http://localhost:8081/api/api/clients` and
-`http://localhost:8081/api/api/equipements`, matching the suggested Docker port
-mapping `-p 8081:8086`. The doubled `/api` comes from the backend's `/api`
+The frontend calls `http://localhost:8083/api/api/clients` and
+`http://localhost:8083/api/api/equipements`, matching the Docker port
+mapping `8083:8086`. The doubled `/api` comes from the backend's `/api`
 servlet context path and each controller's `/api/...` mapping.
 The backend CORS config allows the Angular dev server at `http://localhost:4200`.
 

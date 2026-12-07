@@ -15,18 +15,18 @@ sudo docker compose ps
 ```
 
 Ouvrir le frontend dans le navigateur : <http://localhost:8082>. L'API est
-accessible sur <http://localhost:8081/api/api/clients>.
+accessible sur <http://localhost:8083/api/api/clients>.
 
 Vérifier la persistance avec un équipement de test :
 
 ```bash
-curl -X POST http://localhost:8081/api/api/equipements/add \
+curl -X POST http://localhost:8083/api/api/equipements/add \
   -H 'Content-Type: application/json' \
   -d '{"libelle":"GPS test persistance"}'
-curl http://localhost:8081/api/api/equipements
+curl http://localhost:8083/api/api/equipements
 sudo docker compose down
 sudo docker compose up -d
-curl http://localhost:8081/api/api/equipements
+curl http://localhost:8083/api/api/equipements
 ```
 
 La dernière réponse doit toujours contenir l'équipement. `docker compose down`

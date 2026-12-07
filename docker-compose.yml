@@ -16,7 +16,7 @@ services:
     build: ./backend
     image: spring-backend:v1
     ports:
-      - "8081:8086"
+      - "8083:8086"
     environment:
       DB_URL: "jdbc:mysql://db:3306/autoloc_db?createDatabaseIfNotExist=true"
       DB_USERNAME: root

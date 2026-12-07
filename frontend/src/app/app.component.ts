@@ -26,7 +26,7 @@ interface EquipmentRecord { idEquipement?: number; libelle: string; }
         <div class="nav-caption">WORKSPACE</div>
         <button class="nav-item" [class.active]="section === 'clients'" (click)="select('clients')"><span class="nav-icon">♙</span> Clients <span class="nav-count">{{ clients.length }}</span></button>
         <button class="nav-item" [class.active]="section === 'equipment'" (click)="select('equipment')"><span class="nav-icon">▦</span> Equipment <span class="nav-count">{{ equipment.length }}</span></button>
-        <div class="sidebar-bottom"><span class="online-dot"></span> API connection <small>localhost:8081</small></div>
+        <div class="sidebar-bottom"><span class="online-dot"></span> API connection <small>localhost:8083</small></div>
       </aside>
 
       <main class="main-content">
@@ -70,7 +70,7 @@ interface EquipmentRecord { idEquipement?: number; libelle: string; }
 })
 export class AppComponent implements OnInit {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = 'http://localhost:8081/api/api';
+  private readonly baseUrl = 'http://localhost:8083/api/api';
   section: Section = 'clients';
   clients: ClientRecord[] = [];
   equipment: EquipmentRecord[] = [];
@@ -136,7 +136,7 @@ export class AppComponent implements OnInit {
   private emptyClient(): ClientRecord { return { nom: '', prenom: '', email: '', telephone: '', numPermis: '', dateInscription: new Date().toISOString().slice(0, 10) }; }
   private apiError(error: unknown): string {
     if (error instanceof HttpErrorResponse) {
-      if (error.status === 0) return 'Could not reach the backend at localhost:8081. Check that the Docker container is running and that its database connection is configured.';
+      if (error.status === 0) return 'Could not reach the backend at localhost:8083. Check that the Docker container is running and that its database connection is configured.';
       return error.error?.message ?? `The request failed (${error.status}). Check unique values and required fields.`;
     }
     return 'Something went wrong. Please try again.';
