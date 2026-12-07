@@ -12,6 +12,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 })
 class AutolocApplicationTests {
 
+
     @Test
     void contextLoads() {
     }
