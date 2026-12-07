@@ -12,8 +12,6 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.Service.IPaiementService;
 import tn.esprit.autoloc.domain.Paiement;
-import tn.esprit.autoloc.Service.IContratService;
-import tn.esprit.autoloc.web.dto.PaiementDto;
 
 import java.util.List;
 
@@ -22,41 +20,29 @@ import java.util.List;
 public class PaiementController {
 
     private final IPaiementService paiementService;
-    private final IContratService contratService;
 
-    public PaiementController(IPaiementService paiementService, IContratService contratService) {
+    public PaiementController(IPaiementService paiementService) {
         this.paiementService = paiementService;
-        this.contratService = contratService;
     }
 
     @PostMapping("/add")
-    public PaiementDto add(@RequestBody PaiementDto paiement) {
-        return PaiementDto.from(paiementService.add(toEntity(paiement)));
+    public Paiement add(@RequestBody Paiement paiement) {
+        return paiementService.add(paiement);
     }
 
     @GetMapping
-    public List<PaiementDto> getAll() {
-        return paiementService.getAll().stream().map(PaiementDto::from).toList();
+    public List<Paiement> getAll() {
+        return paiementService.getAll();
     }
 
     @GetMapping("/{id}")
-    public PaiementDto getById(@PathVariable Long id) {
-        return PaiementDto.from(paiementService.getById(id));
+    public Paiement getById(@PathVariable Long id) {
+        return paiementService.getById(id);
     }
 
     @PutMapping("/{id}")
-    public PaiementDto update(@PathVariable Long id, @RequestBody PaiementDto paiement) {
-        return PaiementDto.from(paiementService.update(id, toEntity(paiement)));
-    }
-
-    private Paiement toEntity(PaiementDto dto) {
-        Paiement entity = new Paiement();
-        entity.setIdPaiement(dto.idPaiement());
-        entity.setMontant(dto.montant());
-        entity.setDatePaiement(dto.datePaiement());
-        entity.setModePaiement(dto.modePaiement());
-        entity.setContrat(contratService.getById(dto.contratId()));
-        return entity;
+    public Paiement update(@PathVariable Long id, @RequestBody Paiement paiement) {
+        return paiementService.update(id, paiement);
     }
 
     @DeleteMapping("/{id}")

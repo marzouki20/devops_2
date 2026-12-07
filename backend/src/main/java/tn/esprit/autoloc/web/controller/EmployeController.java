@@ -12,8 +12,6 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.Service.IEmployeService;
 import tn.esprit.autoloc.domain.Employe;
-import tn.esprit.autoloc.Service.IAgenceService;
-import tn.esprit.autoloc.web.dto.EmployeDto;
 
 import java.util.List;
 
@@ -22,39 +20,29 @@ import java.util.List;
 public class EmployeController {
 
     private final IEmployeService employeService;
-    private final IAgenceService agenceService;
 
-    public EmployeController(IEmployeService employeService, IAgenceService agenceService) {
+    public EmployeController(IEmployeService employeService) {
         this.employeService = employeService;
-        this.agenceService = agenceService;
     }
 
     @PostMapping("/add")
-    public EmployeDto add(@RequestBody EmployeDto employe) {
-        return EmployeDto.from(employeService.add(toEntity(employe)));
+    public Employe add(@RequestBody Employe employe) {
+        return employeService.add(employe);
     }
 
     @GetMapping
-    public List<EmployeDto> getAll() {
-        return employeService.getAll().stream().map(EmployeDto::from).toList();
+    public List<Employe> getAll() {
+        return employeService.getAll();
     }
 
     @GetMapping("/{id}")
-    public EmployeDto getById(@PathVariable Long id) {
-        return EmployeDto.from(employeService.getById(id));
+    public Employe getById(@PathVariable Long id) {
+        return employeService.getById(id);
     }
 
     @PutMapping("/{id}")
-    public EmployeDto update(@PathVariable Long id, @RequestBody EmployeDto employe) {
-        return EmployeDto.from(employeService.update(id, toEntity(employe)));
-    }
-
-    private Employe toEntity(EmployeDto dto) {
-        Employe entity = new Employe();
-        entity.setIdEmploye(dto.idEmploye());
-        entity.setRole(dto.role());
-        entity.setAgence(dto.agenceId() == null ? null : agenceService.getById(dto.agenceId()));
-        return entity;
+    public Employe update(@PathVariable Long id, @RequestBody Employe employe) {
+        return employeService.update(id, employe);
     }
 
     @DeleteMapping("/{id}")

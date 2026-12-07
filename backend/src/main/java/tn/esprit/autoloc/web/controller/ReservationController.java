@@ -12,9 +12,6 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.Service.IReservationService;
 import tn.esprit.autoloc.domain.Reservation;
-import tn.esprit.autoloc.Service.IVehiculeService;
-import tn.esprit.autoloc.Service.IClientService;
-import tn.esprit.autoloc.web.dto.ReservationDto;
 
 import java.util.List;
 
@@ -23,44 +20,29 @@ import java.util.List;
 public class ReservationController {
 
     private final IReservationService reservationService;
-    private final IVehiculeService vehiculeService;
-    private final IClientService clientService;
 
-    public ReservationController(IReservationService reservationService, IVehiculeService vehiculeService, IClientService clientService) {
+    public ReservationController(IReservationService reservationService) {
         this.reservationService = reservationService;
-        this.vehiculeService = vehiculeService;
-        this.clientService = clientService;
     }
 
     @PostMapping("/add")
-    public ReservationDto add(@RequestBody ReservationDto reservation) {
-        return ReservationDto.from(reservationService.add(toEntity(reservation)));
+    public Reservation add(@RequestBody Reservation reservation) {
+        return reservationService.add(reservation);
     }
 
     @GetMapping
-    public List<ReservationDto> getAll() {
-        return reservationService.getAll().stream().map(ReservationDto::from).toList();
+    public List<Reservation> getAll() {
+        return reservationService.getAll();
     }
 
     @GetMapping("/{id}")
-    public ReservationDto getById(@PathVariable Long id) {
-        return ReservationDto.from(reservationService.getById(id));
+    public Reservation getById(@PathVariable Long id) {
+        return reservationService.getById(id);
     }
 
     @PutMapping("/{id}")
-    public ReservationDto update(@PathVariable Long id, @RequestBody ReservationDto reservation) {
-        return ReservationDto.from(reservationService.update(id, toEntity(reservation)));
-    }
-
-    private Reservation toEntity(ReservationDto dto) {
-        Reservation entity = new Reservation();
-        entity.setIdReservation(dto.idReservation());
-        entity.setDateDebut(dto.dateDebut());
-        entity.setDateFin(dto.dateFin());
-        entity.setStatut(dto.statut());
-        entity.setVehicule(vehiculeService.getById(dto.vehiculeId()));
-        entity.setClient(clientService.getById(dto.clientId()));
-        return entity;
+    public Reservation update(@PathVariable Long id, @RequestBody Reservation reservation) {
+        return reservationService.update(id, reservation);
     }
 
     @DeleteMapping("/{id}")

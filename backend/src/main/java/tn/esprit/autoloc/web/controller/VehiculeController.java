@@ -11,10 +11,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.Service.IVehiculeService;
 import tn.esprit.autoloc.domain.Vehicule;
-import tn.esprit.autoloc.Service.IAgenceService;
-import tn.esprit.autoloc.Service.IEquipementService;
-import tn.esprit.autoloc.domain.Equipement;
-import tn.esprit.autoloc.web.dto.VehiculeDto;
 
 import java.util.List;
 
@@ -23,47 +19,29 @@ import java.util.List;
 public class VehiculeController {
 
     private final IVehiculeService vehiculeService;
-    private final IAgenceService agenceService;
-    private final IEquipementService equipementService;
 
-    public VehiculeController(IVehiculeService vehiculeService, IAgenceService agenceService, IEquipementService equipementService) {
+    public VehiculeController(IVehiculeService vehiculeService) {
         this.vehiculeService = vehiculeService;
-        this.agenceService = agenceService;
-        this.equipementService = equipementService;
     }
 
     @PostMapping("/add")
-    public VehiculeDto add(@RequestBody VehiculeDto vehicule) {
-        return VehiculeDto.from(vehiculeService.add(toEntity(vehicule)));
+    public Vehicule add(@RequestBody Vehicule vehicule) {
+        return vehiculeService.add(vehicule);
     }
 
     @GetMapping
-    public List<VehiculeDto> getAll() {
-        return vehiculeService.getAll().stream().map(VehiculeDto::from).toList();
+    public List<Vehicule> getAll() {
+        return vehiculeService.getAll();
     }
 
     @GetMapping("/{id}")
-    public VehiculeDto getById(@PathVariable Long id) {
-        return VehiculeDto.from(vehiculeService.getById(id));
+    public Vehicule getById(@PathVariable Long id) {
+        return vehiculeService.getById(id);
     }
 
     @PutMapping("/{id}")
-    public VehiculeDto update(@PathVariable Long id, @RequestBody VehiculeDto vehicule) {
-        return VehiculeDto.from(vehiculeService.update(id, toEntity(vehicule)));
-    }
-
-    private Vehicule toEntity(VehiculeDto dto) {
-        Vehicule entity = new Vehicule();
-        entity.setIdVehicule(dto.idVehicule());
-        entity.setImmatriculation(dto.immatriculation());
-        entity.setMarque(dto.marque());
-        entity.setModele(dto.modele());
-        entity.setCategorie(dto.categorie());
-        entity.setTarifJournalier(dto.tarifJournalier());
-        entity.setStatut(dto.statut());
-        entity.setAgence(dto.agenceId() == null ? null : agenceService.getById(dto.agenceId()));
-        entity.setEquipements(dto.equipementIds() == null ? List.of() : dto.equipementIds().stream().map(equipementService::getById).map(e -> (Equipement) e).toList());
-        return entity;
+    public Vehicule update(@PathVariable Long id, @RequestBody Vehicule vehicule) {
+        return vehiculeService.update(id, vehicule);
     }
 
     @DeleteMapping("/{id}")

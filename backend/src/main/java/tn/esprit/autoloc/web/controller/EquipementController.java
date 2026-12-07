@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.Service.IEquipementService;
-import tn.esprit.autoloc.web.dto.EquipementDto;
+import tn.esprit.autoloc.domain.Equipement;
 
 import java.util.List;
 
@@ -26,23 +26,23 @@ public class EquipementController {
     }
 
     @PostMapping("/add")
-    public EquipementDto add(@RequestBody EquipementDto equipement) {
-        return EquipementDto.from(equipementService.add(equipement.toEntity()));
+    public Equipement add(@RequestBody Equipement equipement) {
+        return equipementService.add(equipement);
     }
 
     @GetMapping
-    public List<EquipementDto> getAll() {
-        return equipementService.getAll().stream().map(EquipementDto::from).toList();
+    public List<Equipement> getAll() {
+        return equipementService.getAll();
     }
 
     @GetMapping("/{id}")
-    public EquipementDto getById(@PathVariable Long id) {
-        return EquipementDto.from(equipementService.getById(id));
+    public Equipement getById(@PathVariable Long id) {
+        return equipementService.getById(id);
     }
 
     @PutMapping("/{id}")
-    public EquipementDto update(@PathVariable Long id, @RequestBody EquipementDto equipement) {
-        return EquipementDto.from(equipementService.update(id, equipement.toEntity()));
+    public Equipement update(@PathVariable Long id, @RequestBody Equipement equipement) {
+        return equipementService.update(id, equipement);
     }
 
     @DeleteMapping("/{id}")
